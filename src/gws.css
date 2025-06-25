@@ -169,15 +169,62 @@ body {
     text-shadow: 0 0 10px rgba(139, 165, 80, 0.3);
 }
 
+.country-stats {
+    margin-bottom: 1rem;
+}
+
+.country-stats:last-child {
+    margin-bottom: 0;
+}
+
+.country-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(139, 165, 80, 0.2);
+}
+
+.country-flag {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.country-flag:hover {
+    background: rgba(255, 255, 255, 1);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    transform: scale(1.1);
+}
+
+.country-name {
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
 .stat-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.8rem;
-    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0.4rem 0.6rem;
     background: rgba(139, 165, 80, 0.1);
     border-radius: 4px;
     border-left: 3px solid #8ba550;
+}
+
+.stat-item:last-child {
+    margin-bottom: 0;
 }
 
 .stat-label {
@@ -300,7 +347,7 @@ body {
 .right-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1rem;
     overflow-y: auto;
     max-height: 100%;
 }
@@ -309,55 +356,78 @@ body {
     background: rgba(0, 0, 0, 0.7);
     border: 1px solid rgba(139, 165, 80, 0.4);
     border-radius: 8px;
-    padding: 1rem;
+    padding: 0.8rem;
     backdrop-filter: blur(10px);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .leaderboard-title {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.6rem;
     text-align: center;
     border-bottom: 1px solid rgba(139, 165, 80, 0.3);
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
 }
 
 .player-entry {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.4rem 0.6rem;
-    margin-bottom: 0.3rem;
-    background: rgba(139, 165, 80, 0.05);
+    padding: 0.3rem 0.5rem;
+    margin-bottom: 0.2rem;
+    background: rgba(139, 165, 80, 0.15);
     border-radius: 4px;
     border-left: 2px solid rgba(139, 165, 80, 0.6);
     transition: all 0.3s ease;
+    gap: 0.4rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    height: 28px;
 }
 
 .player-entry:hover {
-    background: rgba(139, 165, 80, 0.1);
+    background: rgba(139, 165, 80, 0.25);
     transform: translateX(3px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .player-rank {
     font-weight: bold;
-    font-size: 0.85rem;
-    min-width: 25px;
+    font-size: 0.8rem;
+    min-width: 20px;
 }
 
 .player-name {
     color: #e0e0e0;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     flex: 1;
-    margin-left: 0.5rem;
+}
+
+.player-flag {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.player-flag:hover {
+    background: rgba(255, 255, 255, 1);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    transform: scale(1.1);
 }
 
 .player-points {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: bold;
+    min-width: 45px;
+    text-align: right;
 }
 
 /* Leaderboard Colors */
@@ -605,6 +675,88 @@ body {
     }
 }
 
+/* Faction Selection Styles - Using same modal design */
+.faction-choice {
+    text-align: center;
+}
+
+.faction-welcome {
+    color: #8ba550;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(139, 165, 80, 0.3);
+}
+
+.faction-instruction {
+    color: #c0c0c0;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.faction-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.faction-btn {
+    width: 100%;
+    padding: 1.5rem;
+    background: linear-gradient(145deg, rgba(20, 20, 20, 0.95), rgba(40, 40, 40, 0.9));
+    border: 2px solid rgba(139, 165, 80, 0.4);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+}
+
+.faction-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.usa-faction:hover {
+    border-color: rgba(70, 130, 180, 0.6);
+    box-shadow: 0 8px 25px rgba(70, 130, 180, 0.2);
+}
+
+.rf-faction:hover {
+    border-color: rgba(220, 20, 60, 0.6);
+    box-shadow: 0 8px 25px rgba(220, 20, 60, 0.2);
+}
+
+.faction-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 3px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.faction-btn:hover .faction-logo {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.faction-name {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex: 1;
+}
 /* Responsive Design */
 @media (max-width: 1200px) {
     .main-layout {
@@ -659,6 +811,26 @@ body {
         gap: 1.5rem;
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    /* Hide tooltips on mobile */
+    .tooltip::before,
+    .tooltip::after {
+        display: none;
+    }
+    
+    /* Faction selection mobile adjustments */
+    .faction-logo {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .faction-name {
+        font-size: 1rem;
+    }
+    
+    .faction-btn {
+        padding: 1.2rem;
     }
 }
 

@@ -163,6 +163,31 @@
         </div>
     </div>
 
+    <!-- Faction Selection Modal -->
+    <div id="factionSelectionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">⚔️ Izaberi svoju silu</h2>
+            </div>
+            <div class="faction-choice">
+                <p class="faction-welcome">Dobrodošao, Komandante!</p>
+                <p class="faction-instruction">Izaberi za koju silu ćeš se boriti:</p>
+
+                <div class="faction-buttons">
+                    <button class="faction-btn usa-faction" onclick="selectFaction('usa')">
+                        <img src="images/usa_logo.png" alt="USA" class="faction-logo" />
+                        <span class="faction-name">United States</span>
+                    </button>
+
+                    <button class="faction-btn rf-faction" onclick="selectFaction('rf')">
+                        <img src="images/rf_logo.png" alt="RF" class="faction-logo" />
+                        <span class="faction-name">Russian Federation</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         function register() {
             openModal('registerModal');
@@ -184,109 +209,66 @@
             closeModal(fromModalId);
             setTimeout(() => openModal(toModalId), 200);
         }
+
         function handleLogin(event) {
             event.preventDefault();
+
             const formData = new FormData(event.target);
-            const username = formData.get('username');
-            const password = formData.get('password');
-            console.log('Login attempt:', { username, password });
-            alert(`Dobrodošao nazad, ${username}! (Ovo bi bila prava autentifikacija)`);
-            closeModal('loginModal');
-        }
-        
-        function handleLogin(event) {
-    event.preventDefault();
 
-    const formData = new FormData(event.target);
-
-    fetch('login.php', {
-        method: 'POST',
-        body: formData
-    })
-    .then(res => res.json())
-    .then(data => {
-        if (data.success) {
-            alert("Dobrodošao nazad, Komandante " + formData.get('username') + "!");
-            closeModal('loginModal');
-        } else {
-            alert(data.message);
-        }
-    })
-    .catch(error => {
-        console.error("Greška:", error);
-        alert("Došlo je do greške prilikom prijave.");
-    });
-}
-       function handleRegister(event) {
-    event.preventDefault();
-    const formData = new FormData(event.target);
-    const username = formData.get('username');
-    const email = formData.get('email');
-    const password = formData.get('password');
-    const confirmPassword = formData.get('confirmPassword');
-    if (password !== confirmPassword) {
-        alert('Lozinke se ne poklapaju!');
-        return;
-    }
-    console.log('Registration attempt:', { username, email, password });
-
-    fetch('register.php', {
-        method: 'POST',
-        body: formData
-    })
-    .then(response => response.text())
-    .then(data => {
-        console.log(data);
-        if (data.includes('success')) {
-            alert(`✅ Nalog kreiran! Dobrodošao, Komandante ${username}!`);
-            closeModal('registerModal');
-        } else {
-            alert(`❌ Greška: ${data}`);
-        }
-    })
-    .catch(error => {
-        console.error('Greška:', error);
-        alert('⚠️ Došlo je do greške. Pokušaj ponovo kasnije.');
-    });
-}
-        window.addEventListener('click', function(event) {
-            if (event.target.classList.contains('modal')) {
-                closeModal(event.target.id);
-            }
-        });
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                const openModal = document.querySelector('.modal.show');
-                if (openModal) {
-                    closeModal(openModal.id);
+            fetch('login.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Dobrodošao nazad, Komandante " + formData.get('username') + "!");
+                    closeModal('loginModal');
+                    openModal('factionSelectionModal');
+                } else {
+                    alert(data.message);
                 }
-            }
-        });
-        function animateCounter(element, targetValue) {
-            const duration = 2000;
-            const increment = targetValue / (duration / 16);
-            let currentValue = 0;
-            const timer = setInterval(() => {
-                currentValue += increment;
-                if (currentValue >= targetValue) {
-                    currentValue = targetValue;
-                    clearInterval(timer);
-                }
-                element.textContent = Math.floor(currentValue).toLocaleString();
-            }, 16);
+            })
+            .catch(error => {
+                console.error("Greška:", error);
+                alert("Došlo je do greške prilikom prijave.");
+            });
         }
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                animateCounter(document.getElementById('active-players'), 2847);
-                animateCounter(document.getElementById('total-players'), 156293);
-            }, 500);
-        });
-        setInterval(() => {
-            const activePlayersEl = document.getElementById('active-players');
-            const currentActive = parseInt(activePlayersEl.textContent.replace(/,/g, ''));
-            const newActive = currentActive + Math.floor(Math.random() * 20) - 10;
-            activePlayersEl.textContent = Math.max(1000, newActive).toLocaleString();
-        }, 15000);
+
+        function handleRegister(event) {
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+
+            if (formData.get('password') !== formData.get('confirmPassword')) {
+                alert("Lozinke se ne poklapaju!");
+                return;
+            }
+
+            fetch('register.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Uspešna registracija! Dobrodošao, Komandante " + formData.get('username') + "!");
+                    closeModal('registerModal');
+                    openModal('factionSelectionModal');
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Greška:", error);
+                alert("Došlo je do greške prilikom registracije.");
+            });
+        }
+
+        function selectFaction(faction) {
+            alert("Izabrali ste: " + faction.toUpperCase());
+            closeModal('factionSelectionModal');
+        }
     </script>
 </body>
 </html>

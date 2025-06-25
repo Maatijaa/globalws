@@ -72,7 +72,7 @@ try {
             <p>Korisničko ime: <strong>$username</strong></p>
             <p>Lozinka: <strong>$password</strong></p>
             <hr>
-            <p>h1Ugodnu igru vam zelimo!</p>
+            <h1>Ugodnu igru vam zelimo!</h1>
         ";
         $mail->AltBody = "Uspešno ste se registrovali. Aktivirajte nalog ovim linkom: https://tvoj-sajt.com/verify.php?token=$token";
 
